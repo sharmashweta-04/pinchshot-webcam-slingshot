@@ -249,17 +249,20 @@ export class UIController {
     const cam = this.cameraState;
     if (cam.status === 'ready') {
       this.card.classList.add('hidden');
+      this.hudBar.classList.remove('hidden');
       this.renderStatusPill();
       return;
     }
 
     if (this.mouseOnlyDismissed) {
       this.card.classList.add('hidden');
+      this.hudBar.classList.remove('hidden');
       this.statusPill.classList.add('hidden');
       return;
     }
 
     this.card.classList.remove('hidden');
+    this.hudBar.classList.add('hidden');
     this.statusPill.classList.add('hidden');
 
     if (cam.status === 'requesting') {

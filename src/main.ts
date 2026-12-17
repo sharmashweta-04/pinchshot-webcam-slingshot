@@ -38,6 +38,7 @@ function main(): void {
 
   const startLevel = (levelIndex: number, keepScore: boolean) => {
     const level = LEVELS[levelIndex] ?? LEVELS[0];
+    input.reset();
     physics.loadLevel(level);
     slingshot.reset(renderer.getViewport().width, level.shots);
     renderer.clearEffects();

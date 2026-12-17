@@ -25,6 +25,14 @@ export class InputManager {
     this.bindPointerEvents();
   }
 
+  reset(): void {
+    this.mouseDown = false;
+    this.pendingMousePress = false;
+    this.pendingMouseRelease = false;
+    this.pendingMouseCancel = false;
+    this.activePointerId = null;
+  }
+
   poll(pinch: PinchDebugInfo | null): InputFrame {
     const mousePressed = this.pendingMousePress;
     const mouseReleased = this.pendingMouseRelease;
